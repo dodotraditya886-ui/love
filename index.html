@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday - Annisa Fhadila Hasna</title>
+  <meta name="description" content="Sebuah perayaan ulang tahun yang istimewa untuk Annisa Fhadila Hasna - penuh cinta, kenangan, dan doa terbaik." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========================== -->
+  <!-- LOADING SCREEN             -->
+  <!-- ========================== -->
+  <div id="loading-screen">
+    <!-- Particle sparkles (injected by JS) -->
+    <div class="ls-sparkles" id="ls-sparkles"></div>
+
+    <!-- Falling candles (injected by JS) -->
+    <div class="ls-falling-wrap" id="ls-falling-wrap"></div>
+
+    <!-- Cake drop stage -->
+    <div class="ls-stage">
+      <div class="ls-cake-drop" id="ls-cake-drop">
+        <!-- Candles on cake -->
+        <div class="ls-candles-row" id="ls-candles-row">
+          <div class="ls-candle" data-id="0">
+            <div class="ls-flame-wrap"><div class="ls-flame"><div class="ls-flame-inner"></div></div></div>
+            <div class="ls-candle-body"></div>
+          </div>
+          <div class="ls-candle" data-id="1">
+            <div class="ls-flame-wrap"><div class="ls-flame"><div class="ls-flame-inner"></div></div></div>
+            <div class="ls-candle-body"></div>
+          </div>
+          <div class="ls-candle" data-id="2">
+            <div class="ls-flame-wrap"><div class="ls-flame"><div class="ls-flame-inner"></div></div></div>
+            <div class="ls-candle-body"></div>
+          </div>
+          <div class="ls-candle" data-id="3">
+            <div class="ls-flame-wrap"><div class="ls-flame"><div class="ls-flame-inner"></div></div></div>
+            <div class="ls-candle-body"></div>
+          </div>
+          <div class="ls-candle" data-id="4">
+            <div class="ls-flame-wrap"><div class="ls-flame"><div class="ls-flame-inner"></div></div></div>
+            <div class="ls-candle-body"></div>
+          </div>
+        </div>
+        <!-- Cake body -->
+        <div class="ls-cake">
+          <div class="ls-cake-top"></div>
+          <div class="ls-cake-middle">
+            <div class="ls-cake-deco lcd1"></div>
+            <div class="ls-cake-deco lcd2"></div>
+            <div class="ls-cake-deco lcd3"></div>
+            <div class="ls-cake-text">Annisa</div>
+          </div>
+          <div class="ls-cake-bottom"></div>
+          <div class="ls-cake-plate"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text & controls -->
+    <div class="ls-content" id="ls-content">
+      <p class="ls-sub">Selamat Datang di Hari Spesialmu</p>
+      <h2 class="ls-title">Annisa Fhadila Hasna</h2>
+      <p class="ls-hint" id="ls-hint">Tiup lilin untuk memulai...</p>
+      <div class="ls-blow-row">
+        <button class="ls-btn-blow" onclick="lsBlowCandles()">Tiup Lilin</button>
+        <button class="ls-btn-mic" onclick="lsStartMic()">Tiup via Mikrofon</button>
+      </div>
+      <div class="ls-msg" id="ls-msg"></div>
+      <!-- Countdown otomatis 10 detik -->
+      <p class="ls-countdown" id="ls-countdown">Atau tunggu <span id="ls-sec">10</span> detik...</p>
+    </div>
+
+    <!-- Skip button -->
+    <button class="ls-skip" id="ls-skip" onclick="dismissLoading()">Lewati &#8594;</button>
+  </div>
+
+  <!-- AUDIO HIDDEN -->
+  <audio id="bg-music" loop>
+    <source src="lagu halaman awal.mp3" type="audio/mpeg" />
+  </audio>
+  <div id="music-ctrl" title="Putar / Jeda Musik">
+    <div class="music-icon" id="music-icon">
+      <span class="bar b1"></span>
+      <span class="bar b2"></span>
+      <span class="bar b3"></span>
+      <span class="bar b4"></span>
+    </div>
+  </div>
+
+  <!-- Falling photo "rain" — spans from the top of the page all the way
+       down to the end of the Photobooth section (injected by JS) -->
+  <div class="photo-rain" id="photo-rain" aria-hidden="true"></div>
+
+  <!-- ========================== -->
+  <!-- BAGIAN 1 : HERO SECTION    -->
+  <!-- ========================== -->
+  <section id="hero">
+    <div class="hero-bg-text" aria-hidden="true">Happy Birthday</div>
+
+    <div class="hero-center">
+      <div class="hat-wrapper" aria-hidden="true">
+        <div class="party-hat">
+          <div class="hat-body">
+            <div class="hat-stripe s1"></div>
+            <div class="hat-stripe s2"></div>
+            <div class="hat-stripe s3"></div>
+          </div>
+          <div class="hat-brim"></div>
+          <div class="hat-tip">
+            <div class="pompom"></div>
+          </div>
+          <div class="hat-star star1"></div>
+          <div class="hat-star star2"></div>
+          <div class="hat-star star3"></div>
+        </div>
+      </div>
+
+      <!-- PHOTO 3D TILT WRAPPER -->
+      <div class="photo-tilt-scene" id="photo-tilt-scene">
+        <!-- Floating HB letters (injected by JS) -->
+        <div class="hb-letters-ring" id="hb-letters-ring" aria-hidden="true"></div>
+
+        <div class="photo-frame" id="photo-frame-el">
+          <div class="photo-inner">
+            <img id="hero-photo" src="foto.jpg" alt="Foto Annisa Fhadila Hasna" onerror="this.src='';this.style.display='none';document.getElementById('photo-placeholder').style.display='flex'" />
+            <div id="photo-placeholder" class="photo-placeholder">
+              <span>Foto Utama</span>
+              <small>Ganti src foto.jpg dengan foto Anda</small>
+            </div>
+          </div>
+          <div class="frame-deco fd-tl"></div>
+          <div class="frame-deco fd-tr"></div>
+          <div class="frame-deco fd-bl"></div>
+          <div class="frame-deco fd-br"></div>
+        </div>
+      </div>
+
+      <div class="hero-name">
+        <span class="name-label">Selamat Ulang Tahun</span>
+        <h1 class="name-title">Annisa Fhadila Hasna</h1>
+      </div>
+
+      <!-- Cake removed - moved to loading screen -->
+    </div>
+  </section>
+
+  <!-- ========================== -->
+  <!-- BAGIAN 2 : SURAT UCAPAN   -->
+  <!-- ========================== -->
+  <section id="letter">
+    <div class="section-header">
+      <p class="section-sub">Sebuah pesan dari hati</p>
+      <h2 class="section-title">Surat Ucapan</h2>
+      <div class="section-divider"><span></span></div>
+    </div>
+
+    <div class="envelope-scene">
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-body">
+          <div class="envelope-back">
+            <div class="env-line el1"></div>
+            <div class="env-line el2"></div>
+          </div>
+          <div class="envelope-flap" id="env-flap">
+            <div class="flap-inner"></div>
+          </div>
+          <div class="envelope-front">
+            <div class="wax-seal">
+              <div class="seal-letter">A</div>
+            </div>
+          </div>
+          <div class="letters-stack" id="letters-stack">
+            <div class="letter-card lc3" id="lc3" data-index="2">
+              <div class="lc-pull-hint">&#8593;</div>
+              <div class="lc-tab"></div>
+            </div>
+            <div class="letter-card lc2" id="lc2" data-index="1">
+              <div class="lc-pull-hint">&#8593;</div>
+              <div class="lc-tab"></div>
+            </div>
+            <div class="letter-card lc1" id="lc1" data-index="0">
+              <div class="lc-pull-hint">&#8593;</div>
+              <div class="lc-tab"></div>
+            </div>
+          </div>
+        </div>
+        <div class="env-hint" id="env-hint">Klik untuk membuka</div>
+        <button class="btn-close-envelope" id="btn-close-envelope" onclick="closeEnvelope(event)">Rapikan &amp; Tutup Amplop</button>
+      </div>
+    </div>
+
+    <!-- LETTER MODALS -->
+    <div class="letter-overlay" id="letter-overlay" onclick="closeLetter()"></div>
+
+    <div class="letter-expanded" id="letter-exp-0">
+      <div class="letter-paper">
+        <div class="letter-scroll">
+        <div class="letter-header-deco">
+          <div class="lh-line"></div>
+          <div class="lh-ornament">Surat Pertama</div>
+          <div class="lh-line"></div>
+        </div>
+        <div class="letter-body-text" contenteditable="true" spellcheck="false">
+Annisa Fhadila Hasna yang tersayang,
+
+
+Tepat hari ini usia bertambah 1 tahun
+dan sekarang kamu tidak bisa mengejek aku lagi wkwkwkwkw
+bercanda
+
+Selamat Ulang Tahun ya sayang
+Di hari yang sangat istimewa ini, izinkan aku
+menyampaikan betapa berharganya kehadiranmu
+di dalam kehidupan kami semua.
+
+Setiap tawa yang kamu bawa, setiap kebaikan
+yang kamu sebarkan, dan setiap senyum tulus
+yang kamu hadirkan adalah cahaya yang tidak
+pernah padam di hati kami.
+
+Semoga di hari ulang tahunmu yang indah ini,
+semua doa dan harapan terbaikmu terkabul.
+Kamu layak mendapatkan seluruh kebahagiaan
+di dunia ini dan selebihnya.
+
+Dengan cinta yang tulus,
+        </div>
+        <div class="letter-signature" contenteditable="true">Dari seseorang yang peduli padamu</div>
+        <button class="btn-close-letter" onclick="closeLetter()">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-expanded" id="letter-exp-1">
+      <div class="letter-paper">
+        <div class="letter-scroll">
+        <div class="letter-header-deco">
+          <div class="lh-line"></div>
+          <div class="lh-ornament">Surat Kedua</div>
+          <div class="lh-line"></div>
+        </div>
+        <div class="letter-body-text" contenteditable="true" spellcheck="false">
+Annisa,
+
+Aku ingin kamu tahu bahwa setiap langkah
+yang telah kamu tempuh, setiap perjuangan
+yang telah kamu lalui, adalah bukti nyata
+betapa kuatnya kamu sebagai seorang pribadi.
+
+Tidak ada yang kebetulan. Perjalanan hidupmu
+yang indah ini adalah hasil dari keberanian,
+kesabaran, dan ketulusan hatimu.
+
+Teruslah bermimpi setinggi langit, karena
+kamu memiliki segala yang dibutuhkan untuk
+mewujudkan setiap impian itu menjadi nyata.
+
+Selamat ulang tahun, luar biasa sekali kamu.
+
+        </div>
+        <div class="letter-signature" contenteditable="true">Dengan doa dan kebanggaan</div>
+        <button class="btn-close-letter" onclick="closeLetter()">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-expanded" id="letter-exp-2">
+      <div class="letter-paper">
+        <div class="letter-scroll">
+        <div class="letter-header-deco">
+          <div class="lh-line"></div>
+          <div class="lh-ornament">Surat Ketiga</div>
+          <div class="lh-line"></div>
+        </div>
+        <div class="letter-body-text" contenteditable="true" spellcheck="false">
+Untuk Sayangku,
+
+Tahun demi tahun berlalu, dan setiap harinya
+aku menyaksikan betapa indahnya kamu
+bertumbuh menjadi versi terbaik dari dirimu.
+
+Kiranya tahun ini menjadi tahun yang paling
+berkesan, penuh dengan pencapaian gemilang,
+momen-momen bahagia bersama orang-orang
+yang kamu cintai, dan kesehatan yang selalu
+terjaga dengan sempurna.
+
+Semoga Allah SWT senantiasa melindungimu,
+membimbingmu, dan melimpahkan keberkahan
+di setiap langkah hidupmu.
+
+Aamiin. Selamat ulang tahun, Annisa.
+
+        </div>
+        <div class="letter-signature" contenteditable="true">Dengan doa yang tidak pernah putus</div>
+        <button class="btn-close-letter" onclick="closeLetter()">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== -->
+  <!-- BAGIAN 3 : GALERI FOTO     -->
+  <!-- ========================== -->
+  <section id="gallery">
+    <div class="section-header">
+      <p class="section-sub">Kenangan yang abadi</p>
+      <h2 class="section-title">Galeri Foto</h2>
+      <div class="section-divider"><span></span></div>
+    </div>
+
+    <div class="gallery-track-wrap">
+      <div class="gallery-track" id="gallery-track">
+
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto1.jpg" alt="Kenangan 1" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none">
+              <span>foto1.jpg</span>
+            </div>
+            <div class="gi-overlay">
+              <p class="gi-desc" contenteditable="true">Momen indah yang tidak terlupakan. Tulis deskripsi foto di sini.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto2.jpg" alt="Kenangan 2" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none">
+              <span>foto2.jpg</span>
+            </div>
+            <div class="gi-overlay">
+              <p class="gi-desc" contenteditable="true">Setiap foto menyimpan seribu cerita. Tulis deskripsi foto di sini.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto3.jpg" alt="Kenangan 3" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none">
+              <span>foto3.jpg</span>
+            </div>
+            <div class="gi-overlay">
+              <p class="gi-desc" contenteditable="true">Kenangan bersama orang-orang terkasih. Tulis deskripsi foto di sini.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto4.jpg" alt="Kenangan 4" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none">
+              <span>foto4.jpg</span>
+            </div>
+            <div class="gi-overlay">
+              <p class="gi-desc" contenteditable="true">Senyum yang selalu memancarkan kehangatan. Tulis deskripsi foto di sini.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto5.jpg" alt="Kenangan 5" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none">
+              <span>foto5.jpg</span>
+            </div>
+            <div class="gi-overlay">
+              <p class="gi-desc" contenteditable="true">Hari-hari penuh warna dan kebahagiaan. Tulis deskripsi foto di sini.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto6.jpg" alt="Kenangan 6" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none">
+              <span>foto6.jpg</span>
+            </div>
+            <div class="gi-overlay">
+              <p class="gi-desc" contenteditable="true">Perjalanan hidup yang penuh makna. Tulis deskripsi foto di sini.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Duplicate for infinite loop -->
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto1.jpg" alt="Kenangan 1" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none"><span>foto1.jpg</span></div>
+            <div class="gi-overlay"><p class="gi-desc" contenteditable="true">Momen indah yang tidak terlupakan.</p></div>
+          </div>
+        </div>
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto2.jpg" alt="Kenangan 2" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none"><span>foto2.jpg</span></div>
+            <div class="gi-overlay"><p class="gi-desc" contenteditable="true">Setiap foto menyimpan seribu cerita.</p></div>
+          </div>
+        </div>
+        <div class="gallery-item" onmouseenter="startConfetti(event)" onmouseleave="stopFloat(event)">
+          <div class="gi-inner">
+            <img src="foto3.jpg" alt="Kenangan 3" onerror="this.parentElement.parentElement.querySelector('.gi-placeholder').style.display='flex'; this.style.display='none'" />
+            <div class="gi-placeholder" style="display:none"><span>foto3.jpg</span></div>
+            <div class="gi-overlay"><p class="gi-desc" contenteditable="true">Kenangan bersama orang-orang terkasih.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Confetti container -->
+    <div id="confetti-layer" aria-hidden="true"></div>
+  </section>
+
+  <!-- ========================== -->
+  <!-- BAGIAN 4 : VIDEO SECTION   -->
+  <!-- ========================== -->
+ <section id="video-section">
+    <div class="section-header">
+      <p class="section-sub">Putar kembali kenangan</p>
+      <h2 class="section-title">Video Memori</h2>
+      <div class="section-divider"><span></span></div>
+    </div>
+
+    <div class="video-scene">
+      <div class="video-outer-frame">
+        <div class="vof-corner c-tl"></div>
+        <div class="vof-corner c-tr"></div>
+        <div class="vof-corner c-bl"></div>
+        <div class="vof-corner c-br"></div>
+        <div class="video-inner-frame">
+          <div class="video-player-wrap">
+            
+            <iframe 
+              id="main-video"
+              src="https://www.youtube.com/embed/qenwFndKph8" 
+              title="Video Memori Annisa" 
+              frameborder="0" 
+               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              allowfullscreen>
+            </iframe>
+
+          </div>
+        </div>
+        <div class="video-caption">
+          <p contenteditable="true">Semoga kamu suka ya sayaang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== -->
+  <!-- BAGIAN 5 : GAME PUZZLE FOTO -->
+  <!-- ========================== -->
+  <section id="puzzle">
+    <div class="section-header">
+      <p class="section-sub">Susun kembali kenangannya</p>
+      <h2 class="section-title">Game Puzzle Foto</h2>
+      <div class="section-divider"><span></span></div>
+    </div>
+
+    <div class="puzzle-container">
+
+      <!-- LEFT: Board -->
+      <div class="puzzle-board-side">
+        <div class="puzzle-board-wrap">
+          <div class="puzzle-board" id="puzzle-board" data-size="3">
+            <!-- slot diisi lewat JS -->
+          </div>
+          <div class="puzzle-win-overlay" id="puzzle-win-overlay">
+            <div class="puzzle-win-card">
+              <p class="puzzle-win-title">Selesai! 🎉</p>
+              <p class="puzzle-win-sub">Kamu menyatukannya dalam <span id="puzzle-win-moves">0</span> langkah</p>
+              <a class="btn-puzzle-reward" id="btn-puzzle-reward" href="hadiah.html">Buka Hadiahnya</a>
+              <button type="button" class="btn-puzzle-again" onclick="puzzleShuffle()">Main Lagi</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="puzzle-tray" id="puzzle-tray">
+          <!-- potongan lepas diisi lewat JS -->
+        </div>
+
+        <div class="puzzle-stats-row">
+          <div class="puzzle-stat">
+            <span class="puzzle-stat-label">Langkah</span>
+            <span class="puzzle-stat-value" id="puzzle-moves">0</span>
+          </div>
+          <div class="puzzle-stat">
+            <span class="puzzle-stat-label">Waktu</span>
+            <span class="puzzle-stat-value" id="puzzle-timer">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Controls -->
+      <div class="puzzle-control-side">
+        <div class="puzzle-cam-label">Puzzle 3 &times; 3</div>
+
+        <div class="puzzle-hint-row">
+          <button type="button" class="btn-puzzle-hint" id="btn-puzzle-hint" onclick="puzzleToggleHint()">Lihat Contekan</button>
+        </div>
+        <div class="puzzle-preview-wrap" id="puzzle-preview-wrap" style="display:none">
+          <img id="puzzle-preview-img" alt="Pratinjau gambar puzzle" />
+        </div>
+
+        <div class="pb-controls">
+          <button class="btn-capture" id="btn-puzzle-shuffle" onclick="puzzleShuffle()">Kocok &amp; Mulai</button>
+        </div>
+
+        <p class="puzzle-help-text">Seret setiap potongan dari rak di bawah papan, lalu satukan ke kotak yang cocok sampai gambarnya utuh kembali — ada hadiah spesial kalau berhasil menyelesaikannya.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================== -->
+  <!-- BAGIAN 6 : FOOTER/MARQUEE  -->
+  <!-- ========================== -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-ornament fo-l" aria-hidden="true"></div>
+      <div class="footer-center-text">
+        <p class="footer-title">Annisa Fhadila Hasna</p>
+        <p class="footer-year">Semoga Selalu Bahagia</p>
+      </div>
+      <div class="footer-ornament fo-r" aria-hidden="true"></div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span class="marquee-text">
+          Selamat ulang tahun, Annisa Fhadila Hasna yang luar biasa. Semoga hari ini dan setiap hari berikutnya dipenuhi dengan kebahagiaan yang melimpah, kesehatan yang sempurna, dan keberkahan dari Allah SWT. Semoga semua mimpi-mimpimu terwujud satu demi satu. Semoga kamu terus tumbuh menjadi pribadi yang semakin bijak, semakin kuat, dan semakin bercahaya. Kamu adalah anugerah yang indah bagi semua orang di sekitarmu. Selamat bertambah usia, semoga semakin dicintai dan mencintai dengan tulus. Aamiin. Terima kasih sudah menjadi bagian terindah dalam kehidupan ini. Selamat ulang tahun, Annisa Fhadila Hasna yang luar biasa. Semoga hari ini dan setiap hari berikutnya dipenuhi dengan kebahagiaan yang melimpah, kesehatan yang sempurna, dan keberkahan dari Allah SWT.
+        </span>
+        <span class="marquee-text" aria-hidden="true">
+          Selamat ulang tahun, Annisa Fhadila Hasna yang luar biasa. Semoga hari ini dan setiap hari berikutnya dipenuhi dengan kebahagiaan yang melimpah, kesehatan yang sempurna, dan keberkahan dari Allah SWT. Semoga semua mimpi-mimpimu terwujud satu demi satu. Semoga kamu terus tumbuh menjadi pribadi yang semakin bijak, semakin kuat, dan semakin bercahaya. Kamu adalah anugerah yang indah bagi semua orang di sekitarmu.
+        </span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Dibuat dengan penuh cinta untuk Annisa Fhadila Hasna</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

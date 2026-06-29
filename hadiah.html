@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hadiah Spesial - Annisa Fhadila Hasna</title>
+<meta name="description" content="Hadiah spesial: galaksi kenangan mengorbit Saturnus, untuk Annisa Fhadila Hasna." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-dark: #9c7a2e;
+    --rose: #c4849a;
+    --rose-light: #e8c4cf;
+    --nebula: #5b3a8c;
+    --nebula-light: #8a6fc2;
+    --white: #ffffff;
+    --font-serif: 'Playfair Display', serif;
+    --font-cormorant: 'Cormorant Garamond', serif;
+    --font-sans: 'Lato', sans-serif;
+    --font-script: 'Dancing Script', cursive;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #05040c;
+    font-family: var(--font-sans);
+  }
+
+  #scene-canvas {
+    position: fixed;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  #scene-canvas:active { cursor: grabbing; }
+
+  /* ---------- Loading veil ---------- */
+  #loading-veil {
+    position: fixed;
+    inset: 0;
+    background: #05040c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    z-index: 50;
+    transition: opacity 1s ease;
+  }
+  #loading-veil.hide { opacity: 0; pointer-events: none; }
+  .lv-ring {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid rgba(232,213,163,0.18);
+    border-top-color: var(--gold-light);
+    animation: lv-spin 1s linear infinite;
+  }
+  @keyframes lv-spin { to { transform: rotate(360deg); } }
+  .lv-text {
+    font-family: var(--font-cormorant);
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(232,213,163,0.75);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Top overlay: title & message ---------- */
+  .hg-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 36px 28px;
+  }
+
+  .hg-top {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-14px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .hg-top.show { opacity: 1; transform: translateY(0); }
+  .hg-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.85;
+  }
+  .hg-title {
+    margin-top: 6px;
+    font-family: var(--font-script);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--white);
+    text-shadow: 0 0 30px rgba(201,168,76,0.35);
+  }
+  .hg-sub {
+    margin-top: 10px;
+    font-family: var(--font-cormorant);
+    font-style: italic;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: rgba(255,255,255,0.72);
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+  }
+
+  .hg-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1.2s ease 0.3s, transform 1.2s ease 0.3s;
+  }
+  .hg-bottom.show { opacity: 1; transform: translateY(0); }
+
+  .hg-hint {
+    font-family: var(--font-cormorant);
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.02em;
+  }
+
+  .hg-back {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gold-light);
+    background: transparent;
+    border: 1px solid rgba(232,213,163,0.45);
+    border-radius: 999px;
+    padding: 13px 28px;
+    transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+  }
+  .hg-back:hover {
+    background: rgba(232,213,163,0.1);
+    border-color: var(--gold-light);
+    color: var(--white);
+  }
+
+  /* ---------- Focused photo lightbox (klik partikel) ---------- */
+  #photo-focus {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5,4,12,0.78);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease;
+  }
+  #photo-focus.show { opacity: 1; visibility: visible; }
+  .pf-card {
+    background: var(--white);
+    padding: 14px 14px 18px;
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    max-width: min(78vw, 340px);
+    text-align: center;
+    transform: scale(0.92);
+    transition: transform 0.35s ease;
+  }
+  #photo-focus.show .pf-card { transform: scale(1); }
+  .pf-card img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+  }
+  .pf-caption {
+    margin-top: 10px;
+    font-family: var(--font-cormorant);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #555;
+  }
+  .pf-close {
+    margin-top: 14px;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer;
+    color: #777;
+    transition: 0.25s;
+  }
+  .pf-close:hover { background: #f4f1ea; }
+
+  /* ---------- Kontrol musik ---------- */
+  #hg-music-ctrl {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(232,213,163,0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  }
+  #hg-music-ctrl:hover {
+    border-color: var(--gold-light);
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.08);
+  }
+  .hg-music-icon { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .hg-bar {
+    width: 3px;
+    background: var(--gold-light);
+    border-radius: 2px;
+    animation: hg-bar-dance 0.8s ease-in-out infinite alternate;
+  }
+  .hb1 { height: 9px; animation-delay: 0s; }
+  .hb2 { height: 16px; animation-delay: 0.15s; }
+  .hb3 { height: 13px; animation-delay: 0.3s; }
+  .hb4 { height: 7px; animation-delay: 0.45s; }
+  @keyframes hg-bar-dance { from { transform: scaleY(0.4); } to { transform: scaleY(1); } }
+  .hg-music-icon.paused .hg-bar { animation-play-state: paused; transform: scaleY(0.4); }
+
+  @media (max-width: 600px) {
+    #hg-music-ctrl { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+  }
+
+  @media (max-width: 600px) {
+    .hg-overlay { padding: 22px 18px; }
+    .hg-back { padding: 11px 22px; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="loading-veil">
+    <div class="lv-ring"></div>
+    <p class="lv-text">Menyusun galaksi kenangan...</p>
+  </div>
+
+  <canvas id="scene-canvas"></canvas>
+
+  <div class="hg-overlay">
+    <div class="hg-top" id="hg-top">
+      <p class="hg-eyebrow">Hadiah Spesial Untukmu</p>
+      <h1 class="hg-title">Galaksi Kenangan Annisa</h1>
+      <p class="hg-sub">Setiap partikel yang mengorbit di sekeliling Saturnus adalah satu momen yang pernah kita lewati bersama. Selamat ulang tahun, semoga tahun ini dipenuhi kenangan baru yang seindah ini.</p>
+    </div>
+
+    <div class="hg-bottom" id="hg-bottom">
+      <p class="hg-hint">Seret untuk memutar &middot; cubit / scroll untuk perbesar &middot; sentuh sebuah foto untuk melihatnya lebih dekat</p>
+      <a class="hg-back" href="index.html">Kembali ke Halaman Utama</a>
+    </div>
+  </div>
+
+  <div id="photo-focus">
+    <div class="pf-card">
+      <img id="pf-img" src="" alt="Kenangan" />
+      <p class="pf-caption">Satu dari banyak kenangan indah bersamamu.</p>
+      <button class="pf-close" id="pf-close-btn" type="button">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Musik latar -- pakai file khusus untuk halaman planet (laguplanet.mp3) -->
+  <audio id="hg-music" loop>
+    <source src="laguplanet.mp3" type="audio/mpeg" />
+  </audio>
+  <div id="hg-music-ctrl" title="Putar / Jeda Musik">
+    <div class="hg-music-icon" id="hg-music-icon">
+      <span class="hg-bar hb1"></span>
+      <span class="hg-bar hb2"></span>
+      <span class="hg-bar hb3"></span>
+      <span class="hg-bar hb4"></span>
+    </div>
+  </div>
+
+  <script type="importmap">
+    { "imports": { "three": "./three.module.min.js" } }
+  </script>
+  <script type="module" src="hadiah.js"></script>
+</body>
+</html>
